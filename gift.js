@@ -12,6 +12,9 @@ export default async function handler(req, res) {
       message: cfg.message,
       photos: cfg.photos,
       music: cfg.music,
+      coverLabel: cfg.coverLabel,
+      coverMessage: cfg.coverMessage,
+      openButtonText: cfg.openButtonText,
     });
   } catch (err) {
     send(res, 500, { error: 'গিফট লোড করা যায়নি: ' + err.message });

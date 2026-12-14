@@ -1,11 +1,11 @@
 {
   "name": "birthday-gift",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Private birthday gift page with admin panel, deployable on Vercel",
+  "description": "Birthday gift page with admin content editor and secure Vercel API session",
   "engines": {
-    "node": ">=18"
+    "node": "26.x"
   },
   "dependencies": {
     "@vercel/blob": "^2.0.0"

@@ -2,6 +2,7 @@ import { put, list } from '@vercel/blob';
 import { randomUUID } from 'node:crypto';
 
 export const APP = 'BirthdayGift';
+export const VERSION = '2.0.0';
 export const CONFIG_PATH = 'birthday-gift/config.json';
 export const MAX_PHOTOS = 150;
 export const MAX_UPLOAD_BYTES = 3 * 1024 * 1024;
@@ -19,6 +20,9 @@ export const DEFAULT_CONFIG = {
   message: 'Happy birthday to you, my cute sister!\n\nMay all your wishes come true this year. Love you lots!',
   photos: [],
   music: '',
+  coverLabel: 'A SPECIAL GIFT',
+  coverMessage: 'made this just for you.',
+  openButtonText: 'Open the gift',
 };
 
 export function storageReady() {
@@ -65,7 +69,22 @@ export function sanitizeConfig(data) {
     throw new Error('মিউজিকের লিংক https:// দিয়ে শুরু হতে হবে');
   }
 
-  return { recipientName: name, age, senderName: sender, message, photos, music: music.slice(0, 500) };
+  const coverLabel = text(data.coverLabel ?? DEFAULT_CONFIG.coverLabel).trim().slice(0, 60);
+  const coverMessage = text(data.coverMessage ?? DEFAULT_CONFIG.coverMessage).trim().slice(0, 100);
+  const openButtonText = text(data.openButtonText ?? DEFAULT_CONFIG.openButtonText).trim().slice(0, 40);
+  if (!openButtonText) throw new Error('গিফট খোলার বাটনের লেখা দিতে হবে');
+
+  return {
+    recipientName: name,
+    age,
+    senderName: sender,
+    message,
+    photos,
+    music: music.slice(0, 500),
+    coverLabel,
+    coverMessage,
+    openButtonText,
+  };
 }
 
 export async function readConfig() {
@@ -75,11 +94,11 @@ export async function readConfig() {
     const hit = blobs.find((b) => b.pathname === CONFIG_PATH);
     if (!hit) return structuredClone(DEFAULT_CONFIG);
     const res = await fetch(hit.url, { cache: 'no-store' });
-    if (!res.ok) return structuredClone(DEFAULT_CONFIG);
+    if (!res.ok) throw new Error('Blob ফাইল পড়তে HTTP ' + res.status + ' উত্তর দিয়েছে');
     return sanitizeConfig(await res.json());
   } catch (err) {
     console.error('readConfig failed:', err);
-    return structuredClone(DEFAULT_CONFIG);
+    throw new Error('Vercel Blob থেকে গিফটের তথ্য পড়া যায়নি। Blob Store ও BLOB_READ_WRITE_TOKEN পরীক্ষা করো।');
   }
 }
 

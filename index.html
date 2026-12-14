@@ -233,7 +233,7 @@
   <section class="screen cream" id="s-open">
     <div class="open-card">
       <div class="gift-box">🎁</div>
-      <p class="kicker rise">A SPECIAL GIFT</p>
+      <p class="kicker rise" id="openKicker">A SPECIAL GIFT</p>
       <h1 class="open-title rise" id="openTitle">For you</h1>
       <p class="sub rise" id="openSub"></p>
       <p class="note rise hidden" id="openNote"></p>
@@ -340,6 +340,7 @@
       <div class="ad-brand">🎁 Gift Admin</div>
       <button class="nav-btn active" data-sec="dash">📊 ড্যাশবোর্ড</button>
       <button class="nav-btn" data-sec="info">👤 গিফট তথ্য</button>
+      <button class="nav-btn" data-sec="cover">📝 পেজের লেখা</button>
       <button class="nav-btn" data-sec="msg">✉️ চিঠি</button>
       <button class="nav-btn" data-sec="photos">🖼️ ছবি</button>
       <button class="nav-btn" data-sec="music">🎵 মিউজিক</button>
@@ -413,6 +414,23 @@
           </label>
           <label class="field">প্রেরকের নাম
             <input data-field id="f_senderName" maxlength="40" placeholder="যেমন: Raiyan">
+          </label>
+        </div>
+      </section>
+
+      <!-- Cover text editor -->
+      <section class="sec" id="sec-cover">
+        <div class="card">
+          <h2>গিফট পেজের প্রথম অংশের লেখা</h2>
+          <p class="muted">এখানকার লেখা বদলালে সাধারণ Gift Panel-এর প্রথম স্ক্রিনে দেখা যাবে। HTML বা JavaScript কোড নয়—শুধু নিরাপদে লেখা সম্পাদনা করা যাবে।</p>
+          <label class="field">উপরের ছোট শিরোনাম
+            <input data-field id="f_coverLabel" maxlength="60" placeholder="A SPECIAL GIFT">
+          </label>
+          <label class="field">প্রেরকের নামের পরের লেখা
+            <input data-field id="f_coverMessage" maxlength="100" placeholder="made this just for you.">
+          </label>
+          <label class="field">গিফট খোলার বাটনের লেখা
+            <input data-field id="f_openButtonText" maxlength="40" placeholder="Open the gift">
           </label>
         </div>
       </section>
@@ -515,12 +533,12 @@
 
 <script>
   const $ = (id) => document.getElementById(id);
-  const IS_ADMIN = location.pathname === '/admin';
+  const NORMALIZED_PATH = location.pathname.replace(/\/+$/, '') || '/';
+  const IS_ADMIN = NORMALIZED_PATH === '/admin';
   const IS_PREVIEW = new URLSearchParams(location.search).has('preview');
   const ORDER = ['intro', 'reveal', 'cake', 'envelope', 'letter', 'party', 'finale'];
   const MAX_PHOTOS = 150;
   const ADMIN_KEY = 'bg_admin_pw';
-  const NO_API_MSG = 'সার্ভারের সাথে যোগাযোগ হচ্ছে না। Vercel-এ deploy করা লিংক থেকে খোলো (index.html ফাইল সরাসরি খুললে কাজ করবে না)।';
 
   const FALLBACK_GIFT = {
     recipientName: 'Ruhani',
@@ -537,29 +555,39 @@
   let onTap = null;
   let music = null;
   let soundOn = true;
-  let adminPw = sessionStorage.getItem(ADMIN_KEY) || '';
+  // V2 uses an HttpOnly cookie; never keep the admin password in browser storage.
+  try { sessionStorage.removeItem(ADMIN_KEY); } catch (e) {}
 
   /* ---------- API ---------- */
   async function api(path, opts) {
     opts = opts || {};
-    const headers = {};
+    const headers = { Accept: 'application/json' };
     if (opts.body !== undefined) headers['Content-Type'] = 'application/json';
-    if (opts.admin) headers['x-admin-password'] = adminPw;
     let res;
     try {
       res = await fetch(path, {
         method: opts.method || (opts.body !== undefined ? 'POST' : 'GET'),
-        headers: headers,
+        headers,
+        credentials: 'same-origin',
+        cache: 'no-store',
         body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
       });
     } catch (e) {
-      throw new Error(NO_API_MSG);
+      throw new Error('সার্ভারের সাথে সংযোগ করা যায়নি। ইন্টারনেট ও Vercel deployment পরীক্ষা করো।');
     }
-    if (res.headers.get('X-App') !== 'BirthdayGift') throw new Error(NO_API_MSG);
+
+    const contentType = res.headers.get('content-type') || '';
     let data = null;
-    try { data = await res.json(); } catch (e) { data = null; }
+    if (contentType.includes('application/json')) {
+      try { data = await res.json(); } catch { data = null; }
+    }
+
+    if (!contentType.includes('application/json') || !data || typeof data !== 'object') {
+      const statusText = res.status ? ' (HTTP ' + res.status + ')' : '';
+      throw new Error('Vercel API পাওয়া যায়নি' + statusText + '. নিশ্চিত করো api ফোল্ডারটি Vercel Project-এর Root Directory-তে আছে এবং নতুন করে Deploy হয়েছে।');
+    }
     if (!res.ok) {
-      const err = new Error((data && data.error) || ('সমস্যা হয়েছে (HTTP ' + res.status + ')'));
+      const err = new Error(data.error || ('সমস্যা হয়েছে (HTTP ' + res.status + ')'));
       err.status = res.status;
       throw err;
     }
@@ -941,8 +969,10 @@
       gift = Object.assign({}, FALLBACK_GIFT);
     }
 
+    $('openKicker').textContent = gift.coverLabel || 'A SPECIAL GIFT';
     $('openTitle').textContent = 'For ' + gift.recipientName;
-    $('openSub').textContent = gift.senderName + ' made this just for you.';
+    $('openSub').textContent = gift.senderName + (gift.coverMessage ? ' ' + gift.coverMessage : '');
+    $('openBtn').textContent = gift.openButtonText || 'Open the gift';
     if (problem) {
       $('openNote').textContent = 'ডিফল্ট গিফট দেখানো হচ্ছে। কারণ: ' + problem;
       $('openNote').classList.remove('hidden');
@@ -955,7 +985,7 @@
   const A = { saved: null, photos: [], testAudio: null, busy: false };
 
   const SEC_TITLES = {
-    dash: 'ড্যাশবোর্ড', info: 'গিফট তথ্য', msg: 'চিঠি', photos: 'ছবি',
+    dash: 'ড্যাশবোর্ড', info: 'গিফট তথ্য', cover: 'পেজের লেখা', msg: 'চিঠি', photos: 'ছবি',
     music: 'মিউজিক', share: 'শেয়ার', settings: 'সেটিংস',
   };
 
@@ -978,6 +1008,9 @@
       recipientName: $('f_recipientName').value.trim(),
       age: $('f_age').value.trim(),
       senderName: $('f_senderName').value.trim(),
+      coverLabel: $('f_coverLabel').value.trim(),
+      coverMessage: $('f_coverMessage').value.trim(),
+      openButtonText: $('f_openButtonText').value.trim(),
       message: $('f_message').value,
       music: $('f_music').value.trim(),
       photos: A.photos.slice(),
@@ -989,6 +1022,9 @@
       recipientName: String(c.recipientName || '').trim(),
       age: String(c.age),
       senderName: String(c.senderName || '').trim(),
+      coverLabel: String(c.coverLabel || '').trim(),
+      coverMessage: String(c.coverMessage || '').trim(),
+      openButtonText: String(c.openButtonText || '').trim(),
       message: String(c.message || '').trim(),
       music: String(c.music || '').trim(),
       photos: c.photos || [],
@@ -1003,6 +1039,9 @@
     $('f_recipientName').value = c.recipientName || '';
     $('f_age').value = c.age !== undefined ? c.age : '';
     $('f_senderName').value = c.senderName || '';
+    $('f_coverLabel').value = c.coverLabel !== undefined ? c.coverLabel : 'A SPECIAL GIFT';
+    $('f_coverMessage').value = c.coverMessage !== undefined ? c.coverMessage : 'made this just for you.';
+    $('f_openButtonText').value = c.openButtonText || 'Open the gift';
     $('f_message').value = c.message || '';
     $('f_music').value = c.music || '';
   }
@@ -1014,6 +1053,9 @@
       errs.push('বয়স ০ থেকে ১৫০ এর মধ্যে পূর্ণ সংখ্যা হতে হবে');
     }
     if (!v.senderName) errs.push('প্রেরকের নাম লিখো');
+    if (v.coverLabel.length > 60) errs.push('উপরের ছোট শিরোনাম ৬০ অক্ষরের বেশি হবে না');
+    if (v.coverMessage.length > 100) errs.push('প্রেরকের পরের লেখা ১০০ অক্ষরের বেশি হবে না');
+    if (!v.openButtonText || v.openButtonText.length > 40) errs.push('বাটনের লেখা ১ থেকে ৪০ অক্ষরের মধ্যে দাও');
     if (v.message.length > 2000) errs.push('চিঠি ২০০০ অক্ষরের বেশি হবে না');
     if (v.music && !/^https?:\/\//.test(v.music)) errs.push('মিউজিকের লিংক https:// দিয়ে শুরু হতে হবে');
     return errs;
@@ -1027,7 +1069,7 @@
     $('msgCount').textContent = v.message.length + ' / 2000';
     $('photoCount').textContent = v.photos.length;
     $('phoneName').textContent = 'For ' + (v.recipientName || '...');
-    $('phoneFrom').textContent = (v.senderName || '...') + ' made this just for you.';
+    $('phoneFrom').textContent = (v.senderName || '...') + (v.coverMessage ? ' ' + v.coverMessage : '');
     $('phoneMsg').textContent = v.message.slice(0, 160);
     $('phonePhoto').style.backgroundImage = v.photos.length
       ? 'url("' + v.photos[0] + '")'
@@ -1164,7 +1206,7 @@
       setUpStatus('আপলোড হচ্ছে ' + (i + 1) + ' / ' + todo.length + ': ' + f.name);
       try {
         const dataUrl = await compressImage(f);
-        const res = await api('/api/upload', { admin: true, body: { data: dataUrl } });
+        const res = await api('/api/upload', { body: { data: dataUrl } });
         A.photos.push(res.url);
         ok += 1;
       } catch (e) {
@@ -1199,7 +1241,7 @@
     if (errs.length) { errs.forEach((e) => toast(e, 'err')); return; }
     if (A.busy) { toast('আপলোড শেষ হওয়ার পর সেভ করো', 'err'); return; }
     try {
-      const saved = await api('/api/config', { admin: true, body: v });
+      const saved = await api('/api/config', { body: v });
       setSaved(saved);
       toast('সেভ হয়েছে ✅', 'ok');
     } catch (e) {
@@ -1219,7 +1261,7 @@
   async function resetAdmin() {
     if (!confirm('সব তথ্য ডিফল্টে ফিরে যাবে। নিশ্চিত?')) return;
     try {
-      const saved = await api('/api/config', { admin: true, body: { __reset: true } });
+      const saved = await api('/api/config', { body: { __reset: true } });
       setSaved(saved);
       toast('ডিফল্টে ফিরে গেছে', 'ok');
     } catch (e) {
@@ -1278,13 +1320,13 @@
   }
 
   async function enterAdmin() {
-    const cfg = await api('/api/config', { admin: true });
+    const cfg = await api('/api/config');
     const status = await api('/api/status');
     $('loginView').classList.add('hidden');
     $('adminView').classList.remove('hidden');
     $('storageWarn').classList.toggle('hidden', !!status.storage);
     $('srvPill').className = 'pill ' + (status.storage ? 'ok' : 'warn');
-    $('srvPill').textContent = status.storage ? '🟢 ডাটাবেস সংযুক্ত' : '🟠 ডাটাবেস বাকি';
+    $('srvPill').textContent = status.storage ? '🟢 ডাটাবেস সংযুক্ত' : '🟠 Blob Store বাকি';
     setSaved(cfg);
     refreshShare();
   }
@@ -1295,23 +1337,18 @@
     if (!pw) { $('loginMsg').textContent = 'পাসওয়ার্ড লিখো'; return; }
     $('loginBtn').disabled = true;
     try {
-      adminPw = pw;
       await api('/api/login', { body: { password: pw } });
-      sessionStorage.setItem(ADMIN_KEY, pw);
       $('loginPw').value = '';
       await enterAdmin();
     } catch (err) {
-      adminPw = '';
-      sessionStorage.removeItem(ADMIN_KEY);
       $('loginMsg').textContent = err.message;
     } finally {
       $('loginBtn').disabled = false;
     }
   }
 
-  function logout() {
-    adminPw = '';
-    sessionStorage.removeItem(ADMIN_KEY);
+  async function logout() {
+    try { await api('/api/logout', { method: 'POST', body: {} }); } catch (e) {}
     A.saved = null;
     showLogin('আপনি লগআউট করেছেন');
   }
@@ -1395,13 +1432,10 @@
   async function initAdmin() {
     document.body.classList.add('admin');
     bindAdmin();
-    if (!adminPw) { showLogin(); return; }
     try {
       await enterAdmin();
     } catch (e) {
-      adminPw = '';
-      sessionStorage.removeItem(ADMIN_KEY);
-      showLogin(e.status === 401 ? 'পাসওয়ার্ড ভুল বা সেশন শেষ। আবার লগইন করো' : e.message);
+      showLogin(e.status === 401 ? '' : e.message);
     }
   }
 
