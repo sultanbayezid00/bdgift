@@ -15,6 +15,7 @@ export default async function handler(req, res) {
       coverLabel: cfg.coverLabel,
       coverMessage: cfg.coverMessage,
       openButtonText: cfg.openButtonText,
+      pages: cfg.pages,
     });
   } catch (err) {
     send(res, 500, { error: 'গিফট লোড করা যায়নি: ' + err.message });

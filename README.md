@@ -1,69 +1,59 @@
-# Birthday Gift — Version 2.0.0 🎁
+# Birthday Gift Studio — Version 3.0.0 🎁
 
-বাংলা/ইংরেজি Birthday Gift ওয়েব অ্যাপ। এতে দুটি আলাদা অংশ আছে: সাধারণ Gift Panel (যাকে লিংক পাঠাবে) এবং পাসওয়ার্ড-সুরক্ষিত Admin Panel (শুধু তোমার জন্য)। আগের অ্যানিমেশন, লেআউট, ছবি স্লাইডশো, চিঠি, মিউজিক, প্রিভিউ ও ব্যাকআপ রাখা হয়েছে।
+Birthday Gift ওয়েব অ্যাপ: পাবলিক Gift Page এবং password-protected Admin Dashboard। V3-তে আগের animation/photo/letter flow রেখে প্রতিটি screen-এর লেখা, background colour, text colour ও background image URL আলাদাভাবে কাস্টমাইজ করা যায়। Music URL অথবা নিজের audio file upload—দুটিই সমর্থিত।
 
-## V2-তে কী ঠিক/যোগ করা হয়েছে
+## V3 Features
+- ৮টি screen আলাদাভাবে customize: Cover, Surprise, Reveal, Cake, Envelope, Letter, Photo Party, Finale।
+- প্রতিটি screen-এর title, subtitle, ছোট নির্দেশনা, background colour, text colour ও background image URL।
+- `{name}`, `{age}`, `{sender}` placeholder স্বয়ংক্রিয়ভাবে বসে।
+- MP3/M4A/AAC/OGG/WAV/WEBM URL অথবা নিজের audio file upload (সর্বোচ্চ ৩ MB)।
+- Photo upload + photo URL + slideshow order।
+- HttpOnly, SameSite admin session cookie; password browser storage-এ রাখা হয় না।
+- Backup export/import, preview, save, reset।
 
-- `/admin` এবং `/admin/`—দুই URL-এই Admin Panel খোলে।
-- API উত্তর HTML/404 হলে এখন সেটি স্পষ্টভাবে জানাবে; ভুল করে সব সমস্যাকে “সার্ভারের সাথে যোগাযোগ হচ্ছে না” বলা হবে না।
-- API response no-cache করা হয়েছে; Config read error আর চুপচাপ ডিফল্ট ডেটা দেখিয়ে লুকানো হবে না।
-- Admin password আর `sessionStorage`-এ রাখা হয় না; ১২ ঘণ্টার HttpOnly, SameSite cookie session ব্যবহার হয়।
-- Admin থেকে প্রথম Gift screen-এর ছোট শিরোনাম, প্রেরকের পরের লাইন এবং Open বাটনের লেখা বদলানো যায়।
-- পুরোনো V1 config পড়লেও নতুন Cover field-গুলোর ডিফল্ট মান স্বয়ংক্রিয়ভাবে বসবে।
-- Node.js 26.x (Vercel-এর বর্তমান ডিফল্ট) নির্ধারণ করা হয়েছে (Blob SDK v2-এর জন্য)।
+## গুরুত্বপূর্ণ: Vercel Blob Store Type
+এই build-এর ছবি, অডিও এবং gift config public website থেকে সরাসরি পড়া হয়। তাই **Vercel Blob Store অবশ্যই Public access store হতে হবে**। Private store-এর token দিয়ে `access: 'public'` upload করলে `cannot use public access on private store` conflict হবে।
 
-## ফোল্ডার কাঠামো
+যদি বর্তমানে Private Blob Store থাকে:
+1. পুরোনো Store delete কোরো না; আগে backup রেখে দাও।
+2. Vercel Dashboard → Storage → Create → Blob Store তৈরি করার সময় **Public** access নির্বাচন করো।
+3. নতুন Public store-টি এই Vercel project-এর সঙ্গে Connect করো।
+4. Project → Settings → Environment Variables-এ `BLOB_READ_WRITE_TOKEN` নতুন Public store-এর token হয়েছে কি না নিশ্চিত করো। পুরোনো private token-এর duplicate value থাকলে সরিয়ে নতুন token বসাও।
+5. `ADMIN_PASSWORD` সেট আছে কি না দেখো। চাইলে আলাদা দীর্ঘ random `ADMIN_SESSION_SECRET` দাও।
+6. Redeploy করো।
 
-```text
-index.html        Gift Panel + Admin Panel
-api/gift.js       সাধারণ Gift Panel-এর ডেটা
-api/login.js      Admin login + secure cookie session
-api/logout.js     Admin logout
-api/config.js     Admin config read/save
-api/upload.js     Admin image upload
-api/status.js     API/deployment status
-lib/store.js      Vercel Blob data storage + validation
-lib/http.js       JSON response + secure Admin session
-vercel.json       Vercel routes/cache headers
-package.json      Node dependency + runtime version
-```
+Public Blob-এ gift content, ছবি ও গান থাকবে—এগুলো recipient-এর কাছে দেখানোর জন্য public। Admin password, session secret বা অন্য কোনো secret কখনো Blob config-এ রাখা হয় না।
 
-## Deploy (GitHub → Vercel)
+## GitHub → Vercel Deploy
+- ZIP-এর ভেতরের সব ফাইল সরাসরি GitHub repository root-এ রাখবে: `index.html`, `api/`, `lib/`, `package.json`, `package-lock.json`, `vercel.json`।
+- Vercel → Project Settings → Build and Deployment → Root Directory ফাঁকা রাখবে যদি ফাইলগুলো repository root-এ থাকে।
+- Framework Preset: Other; Build Command এবং Output Directory সাধারণত override করার দরকার নেই।
+- Node.js 26.x runtime ব্যবহার করা হয়েছে।
+- GitHub-এ commit/push করলে Vercel connected থাকলে স্বয়ংক্রিয় deployment হবে; না হলে Deployments → Redeploy।
 
-**গুরুত্বপূর্ণ:** Vercel Project-এর Root Directory-তে `index.html`, `api/`, `lib/`, `package.json` এবং `vercel.json` একই স্তরে থাকতে হবে।
+## Environment Variables
+- `ADMIN_PASSWORD` — Admin login password (required)।
+- `ADMIN_SESSION_SECRET` — optional, strong random secret recommended।
+- `BLOB_READ_WRITE_TOKEN` — connected Public Blob Store token (required for save/upload)।
 
-- GitHub repository-তে ZIP-এর ভেতরের `bdgift` ফোল্ডারের *ভেতরের সব ফাইল* repo root-এ রাখো; অথবা repository-তে `bdgift/` ফোল্ডার থাকলে Vercel → Project → Settings → Build and Deployment → Root Directory-তে `bdgift` নির্বাচন করো।
-- Vercel-এ Node.js 26.x নির্বাচন করো।
-- Vercel Project → Storage → Create → Blob → Connect to Project করো। এতে `BLOB_READ_WRITE_TOKEN` যুক্ত হবে।
-- Vercel Project → Settings → Environment Variables-এ `ADMIN_PASSWORD` যোগ করো। শক্তিশালী পাসওয়ার্ড ব্যবহার করো। চাইলে আলাদা `ADMIN_SESSION_SECRET` যোগ করতে পারো; না দিলে session signature-এর জন্য `ADMIN_PASSWORD` ব্যবহার হবে।
-- Environment Variables যোগ/পরিবর্তনের পর Redeploy করো।
+`.env.local` বা secret token GitHub-এ commit করবে না। `.env.example`-এ শুধু placeholder আছে।
 
-## ব্যবহার
+## URLs
+- Gift page: `https://YOUR-PROJECT.vercel.app/`
+- Admin: `https://YOUR-PROJECT.vercel.app/admin`
+- Health check: `https://YOUR-PROJECT.vercel.app/api/status`
+- Gift data: `https://YOUR-PROJECT.vercel.app/api/gift`
 
-- সাধারণ Gift Panel: `https://<project>.vercel.app/`
-- Admin Panel: `https://<project>.vercel.app/admin` (শেষে `/` দিলেও কাজ করবে)
-- V2 Admin Panel-এ `পেজের লেখা` অংশ থেকে প্রথম স্ক্রিনের লেখা বদলানো যায়। `গিফট তথ্য`, `চিঠি`, `ছবি`, `মিউজিক`-ও আগের মতো থাকবে।
+Health check-এ version `3.0.0`, `storage: true`, `adminEnabled: true` থাকা উচিত।
 
-## API পরীক্ষা
+## Upload Limits
+- Photo: up to 3 MB per compressed upload; maximum 150 photos.
+- Audio: up to 3 MB per file.
+- Audio uploads use browser Base64 request and therefore intentionally have a small file-size limit to stay under serverless request limits.
 
-Deploy সম্পন্ন হলে ব্রাউজারে এই URL খুলে JSON দেখা উচিত:
-
-- `https://<project>.vercel.app/api/status`
-- `https://<project>.vercel.app/api/gift`
-
-`/api/status`-এ `version: "2.0.0"` আসা উচিত। যদি API URL-এ HTML/404 আসে, তবে Vercel Project Root Directory-তে `api/` ফোল্ডার নেই বা ভুল folder deploy হয়েছে—Root Directory ঠিক করে Redeploy করো।
-
-## Local test
-
+## Local development
 ```bash
 npm install
 npx vercel dev
 ```
-
-লোকাল Admin login ও data save পরীক্ষা করতে `.env.local`-এ `ADMIN_PASSWORD`, `BLOB_READ_WRITE_TOKEN` (Vercel Blob token) এবং প্রয়োজনে `ADMIN_SESSION_SECRET` দাও। `.env.local` কখনো GitHub-এ upload করবে না।
-
-## সীমাবদ্ধতা
-
-- সর্বোচ্চ ১৫০টি ছবি। JPG/PNG/WEBP/GIF সমর্থিত; HEIC সরাসরি আপলোডের নিশ্চয়তা নেই।
-- ছবি ১৬০০px-এর মধ্যে compress করা হয়; একেকটি আপলোড সর্বোচ্চ প্রায় ৩ MB।
-- V2-র Admin editor নিরাপদভাবে পেজের লেখা/কনটেন্ট বদলায়; arbitrary HTML/JavaScript source editor যোগ করা হয়নি, কারণ ভুল কোড দিলে পুরো পেজ ভেঙে যেতে পারে।
+Set `ADMIN_PASSWORD`, `BLOB_READ_WRITE_TOKEN`, and optionally `ADMIN_SESSION_SECRET` in local `.env.local`. Never commit `.env.local`.
