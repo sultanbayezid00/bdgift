@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Birthday Gift Studio</title>
+<title>Gift Studio — Version 3</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -112,12 +112,6 @@
   .skip-btn { position: absolute; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); background: none;
     border: 0; color: inherit; opacity: .8; text-decoration: underline; cursor: pointer; font-size: 14px; }
 
-  .party-heading { position: absolute; top: 92px; left: 18px; right: 18px; z-index: 2; }
-  .party-heading h2 { margin: 0 0 4px; font-size: 22px; }
-  .party-heading p { margin: 0; font-size: 14px; }
-  .page-overlay-copy { max-width: min(340px, 90vw); margin-top: 20px; }
-  .page-overlay-copy h2 { margin: 0 0 8px; font-size: 22px; }
-  .page-overlay-copy p { margin: 0; font-size: 15px; }
   .confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
   .confetti-piece { position: absolute; top: -20px; width: 8px; height: 14px; border-radius: 2px;
     animation-name: fall; animation-timing-function: linear; animation-iteration-count: infinite; }
@@ -239,7 +233,7 @@
   <section class="screen cream" id="s-open">
     <div class="open-card">
       <div class="gift-box">🎁</div>
-      <p class="kicker rise" id="openKicker">A SPECIAL GIFT</p>
+      <p class="kicker rise">A SPECIAL GIFT</p>
       <h1 class="open-title rise" id="openTitle">For you</h1>
       <p class="sub rise" id="openSub"></p>
       <p class="note rise hidden" id="openNote"></p>
@@ -248,7 +242,7 @@
   </section>
 
   <section class="screen pink" id="s-intro">
-    <div class="pulse-heart">❤</div><div class="page-overlay-copy"><h2 id="introTitle"></h2><p id="introSubtitle"></p></div>
+    <div class="pulse-heart">❤</div>
   </section>
 
   <section class="screen pink" id="s-reveal">
@@ -260,15 +254,15 @@
       <div id="heartBox" class="heart-box"></div>
     </div>
     <div id="revealText" class="hidden">
-      <p class="rise kicker" id="revealKicker" style="animation-delay:.1s">it's officially your day</p>
-      <h1 class="rise big" id="revealTitle" style="animation-delay:.3s">Happy Birthday,<br><span id="revealName"></span></h1>
-      <p class="rise sub" id="revealSubtitle" style="animation-delay:.6s">and just like that, you're turning <b id="revealAge"></b> ✨</p>
+      <p class="rise kicker" style="animation-delay:.1s">it's officially your day</p>
+      <h1 class="rise big" style="animation-delay:.3s">Happy Birthday,<br><span id="revealName"></span></h1>
+      <p class="rise sub" style="animation-delay:.6s">and just like that, you're turning <b id="revealAge"></b> ✨</p>
       <p class="rise tap" style="animation-delay:1s">tap anywhere to continue</p>
     </div>
   </section>
 
   <section class="screen dark" id="s-cake">
-    <h2 class="rise title" id="cakeTitle">First things first 🎂</h2>
+    <h2 class="rise title">First things first 🎂</h2>
     <svg id="cakeSvg" class="cake rise" viewBox="0 0 200 180" aria-hidden="true">
       <rect x="28" y="100" width="144" height="54" rx="10" fill="#e9b872"/>
       <path d="M28 104 Q100 84 172 104 L172 118 Q100 100 28 118 Z" fill="#fffaf2"/>
@@ -280,7 +274,7 @@
     <p class="rise caption" id="cakeCaption">Baking something sweet...</p>
     <div id="cakeHappy" class="hidden">
       <h1 class="rise big gold">Happy Birthday, <span id="cakeName"></span>!</h1>
-      <p class="rise sub" id="cakeWish">Make a wish 🕯️</p>
+      <p class="rise sub">Make a wish 🕯️</p>
       <p class="rise tap">tap anywhere to continue</p>
     </div>
   </section>
@@ -289,7 +283,7 @@
     <h2 class="rise title" id="envTitle"></h2>
     <div class="envelope rise"><div class="seal" id="envSeal">R</div></div>
     <p class="rise sub" id="envFrom"></p>
-    <p class="rise tap" id="envPrompt">👆 Tap to open your letter</p>
+    <p class="rise tap">👆 Tap to open your letter</p>
   </section>
 
   <section class="screen dark" id="s-letter">
@@ -298,11 +292,10 @@
       <div class="letter-body" id="letterBody"></div>
       <span class="paper-heart">💗</span>
     </div>
-    <p class="tap" id="letterPrompt">tap to finish • tap again to continue</p>
+    <p class="tap">tap to finish • tap again to continue</p>
   </section>
 
   <section class="screen dark" id="s-party">
-    <div class="party-heading"><h2 id="partyTitle"></h2><p id="partySubtitle"></p></div>
     <div class="bunting" id="bunting"></div>
     <div class="balloon b1"></div>
     <div class="balloon b2"></div>
@@ -313,10 +306,10 @@
 
   <section class="screen dark" id="s-finale">
     <div class="confetti" id="confetti"></div>
-    <h1 class="rise finale-title" id="finaleTitle">HAPPY BIRTHDAY</h1>
+    <h1 class="rise finale-title">HAPPY BIRTHDAY</h1>
     <h2 class="rise finale-name" id="finaleName"></h2>
     <p class="rise sub" id="finaleFrom"></p>
-    <p class="rise tap" id="finalePrompt">tap anywhere to watch again</p>
+    <p class="rise tap">tap anywhere to watch again</p>
   </section>
 
   <div id="topbar">
@@ -344,10 +337,9 @@
 <div id="adminView" class="hidden">
   <div class="ad-layout">
     <aside class="ad-side">
-      <div class="ad-brand">🎁 Gift Admin</div>
+      <div class="ad-brand">🎁 GIFT STUDIO <small style="display:block;font-size:11px;opacity:.65">VERSION 3.0</small></div>
       <button class="nav-btn active" data-sec="dash">📊 ড্যাশবোর্ড</button>
       <button class="nav-btn" data-sec="info">👤 গিফট তথ্য</button>
-      <button class="nav-btn" data-sec="pages">🎨 প্রতিটি পেজ সাজাও</button>
       <button class="nav-btn" data-sec="msg">✉️ চিঠি</button>
       <button class="nav-btn" data-sec="photos">🖼️ ছবি</button>
       <button class="nav-btn" data-sec="music">🎵 মিউজিক</button>
@@ -376,6 +368,21 @@
         <div class="card warn-card hidden" id="storageWarn">
           <h2>⚠️ ডাটাবেস সেটআপ বাকি</h2>
           <p class="muted">Vercel Dashboard → তোমার প্রজেক্ট → Storage → Create → Blob যোগ করো। তাহলে BLOB_READ_WRITE_TOKEN নিজে থেকে বসে যাবে। এরপর Redeploy করো।</p>
+        </div>
+        <div class="card" style="margin-bottom:18px">
+          <h2>🎉 Celebration Studio</h2>
+          <p class="muted">যে উপলক্ষের জন্য গিফট বানাতে চাও, সেটি বেছে নাও। এরপর তথ্য, ছবি, চিঠি ও মিউজিক সাজিয়ে সেভ করো।</p>
+          <div class="actions" id="occasionGrid">
+            <button class="btn secondary" data-occasion="Birthday">🎂 Birthday</button>
+            <button class="btn secondary" data-occasion="Anniversary">💍 Anniversary</button>
+            <button class="btn secondary" data-occasion="Friendship Day">🫶 Friendship Day</button>
+            <button class="btn secondary" data-occasion="Eid">🌙 Eid</button>
+            <button class="btn secondary" data-occasion="Valentine's Day">❤️ Valentine's Day</button>
+            <button class="btn secondary" data-occasion="Proposal">💌 Proposal</button>
+            <button class="btn secondary" data-occasion="Congratulations">🎓 Congratulations</button>
+            <button class="btn secondary" data-occasion="Just Because">✨ Just Because</button>
+          </div>
+          <p class="muted" id="occasionCurrent" style="margin:12px 0 0">বর্তমান উপলক্ষ: Birthday</p>
         </div>
         <div class="grid3">
           <div class="stat">ছবি<b id="statPhotos">0</b></div>
@@ -425,40 +432,6 @@
         </div>
       </section>
 
-      <!-- Cover text editor -->
-      <section class="sec" id="sec-cover">
-        <div class="card">
-          <h2>গিফট পেজের প্রথম অংশের লেখা</h2>
-          <p class="muted">এখানকার লেখা বদলালে সাধারণ Gift Panel-এর প্রথম স্ক্রিনে দেখা যাবে। HTML বা JavaScript কোড নয়—শুধু নিরাপদে লেখা সম্পাদনা করা যাবে।</p>
-          <label class="field">উপরের ছোট শিরোনাম
-            <input data-field id="f_coverLabel" maxlength="60" placeholder="A SPECIAL GIFT">
-          </label>
-          <label class="field">প্রেরকের নামের পরের লেখা
-            <input data-field id="f_coverMessage" maxlength="100" placeholder="made this just for you.">
-          </label>
-          <label class="field">গিফট খোলার বাটনের লেখা
-            <input data-field id="f_openButtonText" maxlength="40" placeholder="Open the gift">
-          </label>
-        </div>
-      </section>
-
-      <!-- Per-page customization -->
-      <section class="sec" id="sec-pages">
-        <div class="card">
-          <h2>প্রতিটি পেজ আলাদাভাবে কাস্টমাইজ করো</h2>
-          <p class="muted">একটি পেজ বেছে নিয়ে তার শিরোনাম, লেখা, ব্যাকগ্রাউন্ডের রং, লেখার রং এবং ব্যাকগ্রাউন্ড ছবির লিংক বদলাও। {name}, {age}, {sender} স্বয়ংক্রিয়ভাবে বসবে।</p>
-          <label class="field">যে পেজটি সাজাতে চাও
-            <select id="pageSelect"><option value="open">১. Gift Cover</option><option value="intro">২. Surprise</option><option value="reveal">৩. Birthday Reveal</option><option value="cake">৪. Cake</option><option value="envelope">৫. Envelope</option><option value="letter">৬. Letter</option><option value="party">৭. Photo Party</option><option value="finale">৮. Finale</option></select>
-          </label>
-          <label class="field">শিরোনাম <input id="pageTitle" maxlength="140"></label>
-          <label class="field">সাবটাইটেল / বর্ণনা <textarea id="pageSubtitle" rows="3" maxlength="220"></textarea></label>
-          <label class="field">ছোট লেখা / নির্দেশনা <input id="pageKicker" maxlength="100"></label>
-          <div class="row"><label class="field">ব্যাকগ্রাউন্ড রং <input id="pageBackground" type="color" value="#1a0d2b"></label><label class="field">লেখার রং <input id="pageColor" type="color" value="#ffffff"></label></div>
-          <label class="field">ব্যাকগ্রাউন্ড ছবির URL (ঐচ্ছিক) <input id="pageImage" placeholder="https://.../background.jpg"></label>
-          <p class="muted">পরিবর্তনগুলো সাধারণ Save বাটন দিয়ে সেভ হবে। ফাঁকা শিরোনাম/লেখা রাখলেও সমস্যা নেই।</p>
-        </div>
-      </section>
-
       <!-- Message -->
       <section class="sec" id="sec-msg">
         <div class="card">
@@ -502,21 +475,32 @@
       <section class="sec" id="sec-music">
         <div class="card">
           <h2>ব্যাকগ্রাউন্ড মিউজিক</h2>
-          <label class="field">মিউজিক URL (MP3 / M4A / OGG ইত্যাদি)
+          <label class="field">mp3 লিংক (https://...)
             <input data-field id="f_music" placeholder="https://.../song.mp3">
           </label>
-          <div class="actions"><button class="btn secondary" id="musicTest">▶ টেস্ট</button><button class="btn danger small" id="musicRemove">মিউজিক সরাও</button></div>
-          <div class="dropzone" id="audioDrop"><div class="big-ic">🎧</div><p><b>নিজের অডিও ফাইল আপলোড করো</b></p><p class="muted">MP3, M4A, AAC, OGG, WAV, WEBM — সর্বোচ্চ ৩ MB</p></div>
-          <input id="audioInput" type="file" accept="audio/mpeg,audio/mp4,audio/aac,audio/ogg,audio/wav,audio/webm,.mp3,.m4a,.aac,.ogg,.wav,.webm" style="display:none">
-          <div class="up-status" id="audioStatus"></div>
-          <p class="muted" style="margin-top:14px">গিফট খোলার পর ব্রাউজারের অনুমতি অনুযায়ী গান বাজবে। মোবাইলে প্রথমে Open Gift চাপতে হবে।</p>
+          <div class="actions">
+            <button class="btn secondary" id="musicTest">▶ টেস্ট</button>
+          </div>
+          <p class="muted" style="margin-top:14px">গিফট খোলার সময় এটা লুপে বাজবে। খালি রাখলে কোনো মিউজিক বাজবে না।</p>
         </div>
       </section>
 
       <!-- Share -->
       <section class="sec" id="sec-share">
         <div class="card">
-          <h2>গিফটের লিংক</h2>
+          <h2>🎁 ব্যক্তিগত গিফট লিংক</h2>
+          <p class="muted">প্রতিটি কোড একবার খোলা যাবে এবং নির্ধারিত সময়ের পর মেয়াদ শেষ হবে। লিংকটি যার কাছে পাঠাবে, সে-ই কোডসহ লিংকটি খুলতে পারবে।</p>
+          <label class="field">উপলক্ষ
+            <select id="linkOccasion"><option>Birthday</option><option>Anniversary</option><option>Friendship Day</option><option>Eid</option><option>Valentine's Day</option><option>Proposal</option><option>Congratulations</option><option>Just Because</option></select>
+          </label>
+          <label class="field">মেয়াদ
+            <select id="linkExpiry"><option value="1">১ ঘণ্টা</option><option value="24" selected>২৪ ঘণ্টা</option><option value="72">৩ দিন</option><option value="168">৭ দিন</option></select>
+          </label>
+          <button class="btn" id="createGiftLink">🔐 একবার ব্যবহারযোগ্য লিংক তৈরি করো</button>
+          <div class="share-box" style="margin-top:12px"><input id="oneTimeLink" readonly placeholder="তৈরি হলে লিংক এখানে আসবে"><button class="btn secondary small" data-copy="oneTimeLink">কপি</button></div>
+          <p class="muted" id="linkStatus" aria-live="polite"></p>
+          <hr style="border:0;border-top:1px solid #e4d6c8;margin:20px 0">
+          <h2>সাধারণ গিফট লিংক</h2>
           <span class="label">গিফট পেজ (যাকে দেবে তাকে এটা পাঠাও)</span>
           <div class="share-box">
             <input id="shareGift" readonly>
@@ -558,12 +542,11 @@
 
 <script>
   const $ = (id) => document.getElementById(id);
-  const NORMALIZED_PATH = location.pathname.replace(/\/+$/, '') || '/';
-  const IS_ADMIN = NORMALIZED_PATH === '/admin';
+  const IS_ADMIN = location.pathname === '/admin';
   const IS_PREVIEW = new URLSearchParams(location.search).has('preview');
   const ORDER = ['intro', 'reveal', 'cake', 'envelope', 'letter', 'party', 'finale'];
   const MAX_PHOTOS = 150;
-  const ADMIN_KEY = 'bg_admin_pw';
+  const NO_API_MSG = 'সার্ভারের সাথে যোগাযোগ হচ্ছে না। Vercel-এ deploy করা লিংক থেকে খোলো (index.html ফাইল সরাসরি খুললে কাজ করবে না)।';
 
   const FALLBACK_GIFT = {
     recipientName: 'Ruhani',
@@ -572,7 +555,6 @@
     message: 'Happy birthday to you, my cute sister!\n\nMay all your wishes come true this year. Love you lots!',
     photos: [],
     music: '',
-    pages: {},
   };
 
   let gift = null;
@@ -581,39 +563,28 @@
   let onTap = null;
   let music = null;
   let soundOn = true;
-  // V2 uses an HttpOnly cookie; never keep the admin password in browser storage.
-  try { sessionStorage.removeItem(ADMIN_KEY); } catch (e) {}
 
   /* ---------- API ---------- */
   async function api(path, opts) {
     opts = opts || {};
-    const headers = { Accept: 'application/json' };
+    const headers = {};
     if (opts.body !== undefined) headers['Content-Type'] = 'application/json';
     let res;
     try {
       res = await fetch(path, {
         method: opts.method || (opts.body !== undefined ? 'POST' : 'GET'),
-        headers,
         credentials: 'same-origin',
-        cache: 'no-store',
+        headers: headers,
         body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
       });
     } catch (e) {
-      throw new Error('সার্ভারের সাথে সংযোগ করা যায়নি। ইন্টারনেট ও Vercel deployment পরীক্ষা করো।');
+      throw new Error(NO_API_MSG);
     }
-
-    const contentType = res.headers.get('content-type') || '';
+    if (res.headers.get('X-App') !== 'BirthdayGift') throw new Error(NO_API_MSG);
     let data = null;
-    if (contentType.includes('application/json')) {
-      try { data = await res.json(); } catch { data = null; }
-    }
-
-    if (!contentType.includes('application/json') || !data || typeof data !== 'object') {
-      const statusText = res.status ? ' (HTTP ' + res.status + ')' : '';
-      throw new Error('Vercel API পাওয়া যায়নি' + statusText + '. নিশ্চিত করো api ফোল্ডারটি Vercel Project-এর Root Directory-তে আছে এবং নতুন করে Deploy হয়েছে।');
-    }
+    try { data = await res.json(); } catch (e) { data = null; }
     if (!res.ok) {
-      const err = new Error(data.error || ('সমস্যা হয়েছে (HTTP ' + res.status + ')'));
+      const err = new Error((data && data.error) || ('সমস্যা হয়েছে (HTTP ' + res.status + ')'));
       err.status = res.status;
       throw err;
     }
@@ -759,34 +730,6 @@
     restartRise($(id));
   }
 
-  const PAGE_DEFAULTS = {
-    open: { title: 'For {name}', subtitle: 'From {sender} — made this just for you.', kicker: 'A SPECIAL GIFT', background: '#fff6f0', color: '#3a1f14', image: '' },
-    intro: { title: 'A little surprise', subtitle: 'Something special is waiting for you.', kicker: '', background: '#ffd6e4', color: '#5a1a33', image: '' },
-    reveal: { title: 'Happy Birthday, {name}!', subtitle: 'and just like that, you are turning {age} ✨', kicker: "it's officially your day", background: '#ffd6e4', color: '#5a1a33', image: '' },
-    cake: { title: 'First things first 🎂', subtitle: 'Baking something sweet...', kicker: 'Make a wish 🕯️', background: '#1a0d2b', color: '#ffffff', image: '' },
-    envelope: { title: 'One last thing, {name}...', subtitle: '{sender} wrote you a letter.', kicker: '👆 Tap to open your letter', background: '#1a0d2b', color: '#ffffff', image: '' },
-    letter: { title: 'Dear {name},', subtitle: 'tap to finish • tap again to continue', kicker: '', background: '#1a0d2b', color: '#ffffff', image: '' },
-    party: { title: '', subtitle: '', kicker: 'Skip ›', background: '#1a0d2b', color: '#ffffff', image: '' },
-    finale: { title: 'HAPPY BIRTHDAY', subtitle: 'Made with love just for you — {sender}', kicker: 'tap anywhere to watch again', background: '#1a0d2b', color: '#ffffff', image: '' },
-  };
-  function pageCfg(key) { return Object.assign({}, PAGE_DEFAULTS[key], gift && gift.pages && gift.pages[key] || {}); }
-  function applyPage(key, screenId) {
-    const cfg = pageCfg(key); const screen = $(screenId);
-    screen.style.color = cfg.color;
-    screen.style.background = cfg.image ? 'linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),url("' + cfg.image.replace(/["\\]/g, '') + '") center / cover no-repeat' : cfg.background;
-  }
-  function replaceTokens(value) { return String(value || '').replaceAll('{name}', gift.recipientName || '').replaceAll('{age}', String(gift.age ?? '')).replaceAll('{sender}', gift.senderName || ''); }
-  function applyGiftPages() {
-    const p = pageCfg('open'); applyPage('open','s-open'); $('openKicker').textContent = p.kicker; $('openTitle').textContent = replaceTokens(p.title); $('openSub').textContent = replaceTokens(p.subtitle); $('openBtn').textContent = gift.openButtonText || 'Open the gift';
-    const intro = pageCfg('intro'); applyPage('intro','s-intro'); $('introTitle').textContent = replaceTokens(intro.title); $('introSubtitle').textContent = replaceTokens(intro.subtitle);
-    const reveal = pageCfg('reveal'); applyPage('reveal','s-reveal'); $('revealKicker').textContent = replaceTokens(reveal.kicker); $('revealTitle').innerHTML = ''; $('revealTitle').append(document.createTextNode(replaceTokens(reveal.title))); $('revealSubtitle').textContent = replaceTokens(reveal.subtitle);
-    const cake = pageCfg('cake'); applyPage('cake','s-cake'); $('cakeTitle').textContent = replaceTokens(cake.title); $('cakeCaption').textContent = replaceTokens(cake.subtitle); $('cakeWish').textContent = replaceTokens(cake.kicker);
-    const env = pageCfg('envelope'); applyPage('envelope','s-envelope'); $('envTitle').textContent = replaceTokens(env.title); $('envFrom').textContent = replaceTokens(env.subtitle); $('envPrompt').textContent = replaceTokens(env.kicker);
-    const letter = pageCfg('letter'); applyPage('letter','s-letter'); $('letterDear').textContent = replaceTokens(letter.title); $('letterPrompt').textContent = replaceTokens(letter.subtitle);
-    const party = pageCfg('party'); applyPage('party','s-party'); $('partyTitle').textContent = replaceTokens(party.title); $('partySubtitle').textContent = replaceTokens(party.subtitle); $('skipBtn').textContent = party.kicker || 'Skip ›';
-    const finale = pageCfg('finale'); applyPage('finale','s-finale'); $('finaleTitle').textContent = replaceTokens(finale.title); $('finalePrompt').textContent = replaceTokens(finale.kicker);
-  }
-
   /* ---------- gift steps ---------- */
   const STEPS = {
     intro() {
@@ -803,7 +746,9 @@
       $('treeBox').classList.remove('gone');
       $('heartBox').classList.remove('bloomed');
       $('revealText').classList.add('hidden');
-            later(() => {
+      $('revealName').textContent = gift.recipientName;
+      $('revealAge').textContent = gift.age;
+      later(() => {
         $('treeBox').classList.add('gone');
         $('heartBox').classList.add('bloomed');
         sfx.whoosh();
@@ -838,7 +783,9 @@
 
     envelope() {
       show('s-envelope');
+      $('envTitle').textContent = 'One last thing, ' + gift.recipientName + '...';
       $('envSeal').textContent = (gift.senderName || '?').charAt(0).toUpperCase();
+      $('envFrom').textContent = gift.senderName + ' wrote you a letter.';
       sfx.whoosh();
       onTap = () => goTo('letter');
     },
@@ -846,6 +793,7 @@
     letter() {
       show('s-letter');
       sfx.envelope();
+      $('letterDear').textContent = 'Dear ' + gift.recipientName + ',';
       const text = gift.message || '';
       const body = $('letterBody');
       body.textContent = '';
@@ -889,7 +837,7 @@
       buildConfetti($('confetti'));
       sfx.fanfare();
       $('finaleName').textContent = gift.recipientName + '!';
-      $('finaleFrom').textContent = replaceTokens(pageCfg('finale').subtitle);
+      $('finaleFrom').textContent = 'Made with love just for you — ' + gift.senderName;
       onTap = () => goTo('intro');
     },
   };
@@ -1012,14 +960,16 @@
 
     let problem = '';
     try {
-      gift = await api('/api/gift');
+      const giftCode = new URLSearchParams(location.search).get('gift');
+      gift = giftCode ? await api('/api/redeem', { body: { code: giftCode } }) : await api('/api/gift');
     } catch (e) {
       problem = e.message;
       gift = Object.assign({}, FALLBACK_GIFT);
+      if (new URLSearchParams(location.search).has('gift')) { $('openTitle').textContent='Gift link unavailable'; $('openSub').textContent='এই লিংকটি আগে ব্যবহার হয়েছে অথবা মেয়াদ শেষ।'; $('openNote').textContent=problem; $('openNote').classList.remove('hidden'); return; }
     }
 
-    gift.pages = Object.assign({}, PAGE_DEFAULTS, gift.pages || {});
-    applyGiftPages();
+    $('openTitle').textContent = 'For ' + gift.recipientName;
+    $('openSub').textContent = gift.senderName + ' made this just for you.';
     if (problem) {
       $('openNote').textContent = 'ডিফল্ট গিফট দেখানো হচ্ছে। কারণ: ' + problem;
       $('openNote').classList.remove('hidden');
@@ -1029,10 +979,10 @@
   /* =====================================================
      CONTROL PANEL
      ===================================================== */
-  const A = { saved: null, photos: [], pages: {}, testAudio: null, busy: false };
+  const A = { saved: null, photos: [], testAudio: null, busy: false, occasion: 'Birthday' };
 
   const SEC_TITLES = {
-    dash: 'ড্যাশবোর্ড', info: 'গিফট তথ্য', cover: 'পেজের লেখা', pages: 'প্রতিটি পেজ সাজাও', msg: 'চিঠি', photos: 'ছবি',
+    dash: 'ড্যাশবোর্ড', info: 'গিফট তথ্য', msg: 'চিঠি', photos: 'ছবি',
     music: 'মিউজিক', share: 'শেয়ার', settings: 'সেটিংস',
   };
 
@@ -1055,13 +1005,9 @@
       recipientName: $('f_recipientName').value.trim(),
       age: $('f_age').value.trim(),
       senderName: $('f_senderName').value.trim(),
-      coverLabel: $('f_coverLabel').value.trim(),
-      coverMessage: $('f_coverMessage').value.trim(),
-      openButtonText: $('f_openButtonText').value.trim(),
       message: $('f_message').value,
       music: $('f_music').value.trim(),
       photos: A.photos.slice(),
-      pages: JSON.parse(JSON.stringify(A.pages || {})),
     };
   }
 
@@ -1070,13 +1016,9 @@
       recipientName: String(c.recipientName || '').trim(),
       age: String(c.age),
       senderName: String(c.senderName || '').trim(),
-      coverLabel: String(c.coverLabel || '').trim(),
-      coverMessage: String(c.coverMessage || '').trim(),
-      openButtonText: String(c.openButtonText || '').trim(),
       message: String(c.message || '').trim(),
       music: String(c.music || '').trim(),
       photos: c.photos || [],
-      pages: c.pages || {},
     });
   }
 
@@ -1088,29 +1030,9 @@
     $('f_recipientName').value = c.recipientName || '';
     $('f_age').value = c.age !== undefined ? c.age : '';
     $('f_senderName').value = c.senderName || '';
-    $('f_coverLabel').value = c.coverLabel !== undefined ? c.coverLabel : 'A SPECIAL GIFT';
-    $('f_coverMessage').value = c.coverMessage !== undefined ? c.coverMessage : 'made this just for you.';
-    $('f_openButtonText').value = c.openButtonText || 'Open the gift';
     $('f_message').value = c.message || '';
     $('f_music').value = c.music || '';
-    A.pages = Object.assign({}, c.pages || {});
-    fillPageEditor();
   }
-
-  const PAGE_LABELS = {open:'Gift Cover',intro:'Surprise',reveal:'Birthday Reveal',cake:'Cake',envelope:'Envelope',letter:'Letter',party:'Photo Party',finale:'Finale'};
-  function pageValuesFromEditor() {
-    const key = $('pageSelect').value; const base = A.pages[key] || {};
-    A.pages[key] = Object.assign({}, PAGE_DEFAULTS[key], base, {
-      title: $('pageTitle').value, subtitle: $('pageSubtitle').value, kicker: $('pageKicker').value,
-      background: $('pageBackground').value, color: $('pageColor').value, image: $('pageImage').value.trim(),
-    });
-  }
-  function fillPageEditor() {
-    const key = $('pageSelect').value; const c = Object.assign({}, PAGE_DEFAULTS[key], A.pages[key] || {});
-    $('pageTitle').value = c.title || ''; $('pageSubtitle').value = c.subtitle || ''; $('pageKicker').value = c.kicker || '';
-    $('pageBackground').value = c.background || '#1a0d2b'; $('pageColor').value = c.color || '#ffffff'; $('pageImage').value = c.image || '';
-  }
-  function syncPageEditor() { pageValuesFromEditor(); refreshAll(); }
 
   function validate(v) {
     const errs = [];
@@ -1119,12 +1041,8 @@
       errs.push('বয়স ০ থেকে ১৫০ এর মধ্যে পূর্ণ সংখ্যা হতে হবে');
     }
     if (!v.senderName) errs.push('প্রেরকের নাম লিখো');
-    if (v.coverLabel.length > 60) errs.push('উপরের ছোট শিরোনাম ৬০ অক্ষরের বেশি হবে না');
-    if (v.coverMessage.length > 100) errs.push('প্রেরকের পরের লেখা ১০০ অক্ষরের বেশি হবে না');
-    if (!v.openButtonText || v.openButtonText.length > 40) errs.push('বাটনের লেখা ১ থেকে ৪০ অক্ষরের মধ্যে দাও');
     if (v.message.length > 2000) errs.push('চিঠি ২০০০ অক্ষরের বেশি হবে না');
     if (v.music && !/^https?:\/\//.test(v.music)) errs.push('মিউজিকের লিংক https:// দিয়ে শুরু হতে হবে');
-    Object.values(v.pages || {}).forEach((p) => { if (p.image && !/^https?:\/\//.test(p.image)) errs.push('পেজ ব্যাকগ্রাউন্ড ছবির লিংক https:// দিয়ে শুরু হতে হবে'); });
     return errs;
   }
 
@@ -1136,7 +1054,7 @@
     $('msgCount').textContent = v.message.length + ' / 2000';
     $('photoCount').textContent = v.photos.length;
     $('phoneName').textContent = 'For ' + (v.recipientName || '...');
-    $('phoneFrom').textContent = (v.senderName || '...') + (v.coverMessage ? ' ' + v.coverMessage : '');
+    $('phoneFrom').textContent = (v.senderName || '...') + ' made this just for you.';
     $('phoneMsg').textContent = v.message.slice(0, 160);
     $('phonePhoto').style.backgroundImage = v.photos.length
       ? 'url("' + v.photos[0] + '")'
@@ -1147,7 +1065,6 @@
   function setSaved(cfg) {
     A.saved = cfg;
     A.photos = Array.isArray(cfg.photos) ? cfg.photos.slice() : [];
-    A.pages = Object.assign({}, cfg.pages || {});
     fillForm(cfg);
     renderPhotos();
     refreshAll();
@@ -1274,7 +1191,7 @@
       setUpStatus('আপলোড হচ্ছে ' + (i + 1) + ' / ' + todo.length + ': ' + f.name);
       try {
         const dataUrl = await compressImage(f);
-        const res = await api('/api/upload', { body: { data: dataUrl } });
+        const res = await api('/api/upload', { admin: true, body: { data: dataUrl } });
         A.photos.push(res.url);
         ok += 1;
       } catch (e) {
@@ -1309,7 +1226,7 @@
     if (errs.length) { errs.forEach((e) => toast(e, 'err')); return; }
     if (A.busy) { toast('আপলোড শেষ হওয়ার পর সেভ করো', 'err'); return; }
     try {
-      const saved = await api('/api/config', { body: v });
+      const saved = await api('/api/config', { admin: true, body: v });
       setSaved(saved);
       toast('সেভ হয়েছে ✅', 'ok');
     } catch (e) {
@@ -1329,7 +1246,7 @@
   async function resetAdmin() {
     if (!confirm('সব তথ্য ডিফল্টে ফিরে যাবে। নিশ্চিত?')) return;
     try {
-      const saved = await api('/api/config', { body: { __reset: true } });
+      const saved = await api('/api/config', { admin: true, body: { __reset: true } });
       setSaved(saved);
       toast('ডিফল্টে ফিরে গেছে', 'ok');
     } catch (e) {
@@ -1365,6 +1282,32 @@
     reader.readAsText(file);
   }
 
+  function occasionTemplate(kind, name) {
+    const templates = {
+      'Birthday': `শুভ জন্মদিন, ${name}! তোমার প্রতিটি দিন আনন্দ, ভালোবাসা আর সুন্দর স্মৃতিতে ভরে উঠুক। 🎂`,
+      'Anniversary': `আমাদের একসাথে পথচলার এই বিশেষ দিনে রইল অফুরন্ত ভালোবাসা। শুভ Anniversary! 💍`,
+      'Friendship Day': `বন্ধুত্ব মানে পাশে থাকা, হাসি ভাগ করে নেওয়া আর স্মৃতি তৈরি করা। শুভ Friendship Day! 🫶`,
+      'Eid': `ঈদ মোবারক! তোমার ও তোমার পরিবারের জন্য রইল শান্তি, সুস্থতা ও আনন্দের দোয়া। 🌙`,
+      "Valentine's Day": `তোমার জন্য আমার প্রতিটি দিনই একটু বেশি সুন্দর। Happy Valentine's Day! ❤️`,
+      'Proposal': `তোমার সাথে জীবনের সুন্দর গল্পটা শুরু করতে চাই। তুমি কি আমার সেই গল্পের সঙ্গী হবে? 💌`,
+      'Congratulations': `তোমার অর্জনে আমি সত্যিই আনন্দিত। সামনে আরও অনেক সাফল্য আসুক! 🎓`,
+      'Just Because': `কোনো বিশেষ কারণ নেই—শুধু তোমাকে মনে পড়ল, তাই এই ছোট্ট উপহার। ✨`
+    }; return templates[kind] || templates.Birthday;
+  }
+
+  async function createOneTimeLink() {
+    const btn=$('createGiftLink'); btn.disabled=true; $('linkStatus').textContent='লিংক তৈরি হচ্ছে…';
+    try {
+      const current=formValues(); const errors=validate(current); if(errors.length) throw new Error(errors.join(' • '));
+      const saved=await api('/api/config',{admin:true,body:current}); setSaved(saved);
+      const result=await api('/api/links',{admin:true,body:{occasion:$('linkOccasion').value,expiresInHours:Number($('linkExpiry').value)}});
+      $('oneTimeLink').value=location.origin + '/?gift=' + encodeURIComponent(result.code);
+      $('linkStatus').textContent='লিংক তৈরি হয়েছে। কোডটি একবার খোলা যাবে; মেয়াদ: '+result.expiresAtLabel;
+      toast('একবার ব্যবহারযোগ্য লিংক তৈরি হয়েছে','ok');
+    } catch(e) { $('linkStatus').textContent=e.message; toast(e.message,'err'); }
+    finally { btn.disabled=false; }
+  }
+
   function refreshShare() {
     $('shareGift').value = location.origin + '/';
     $('shareAdmin').value = location.origin + '/admin';
@@ -1388,13 +1331,13 @@
   }
 
   async function enterAdmin() {
-    const cfg = await api('/api/config');
+    const cfg = await api('/api/config', { admin: true });
     const status = await api('/api/status');
     $('loginView').classList.add('hidden');
     $('adminView').classList.remove('hidden');
     $('storageWarn').classList.toggle('hidden', !!status.storage);
     $('srvPill').className = 'pill ' + (status.storage ? 'ok' : 'warn');
-    $('srvPill').textContent = status.storage ? '🟢 ডাটাবেস সংযুক্ত' : '🟠 Blob Store বাকি';
+    $('srvPill').textContent = status.storage ? '🟢 ডাটাবেস সংযুক্ত' : '🟠 ডাটাবেস বাকি';
     setSaved(cfg);
     refreshShare();
   }
@@ -1416,28 +1359,16 @@
   }
 
   async function logout() {
-    try { await api('/api/logout', { method: 'POST', body: {} }); } catch (e) {}
+    try { await api('/api/logout', { body: {} }); } catch (e) {}
     A.saved = null;
     showLogin('আপনি লগআউট করেছেন');
-  }
-
-  async function uploadAudioFile(file) {
-    if (!file) return;
-    if (!/^audio\//.test(file.type) && !/\.(mp3|m4a|aac|ogg|wav|webm)$/i.test(file.name)) { toast('অডিও ফাইল বেছে নাও', 'err'); return; }
-    if (file.size > 3 * 1024 * 1024) { toast('অডিও ফাইল সর্বোচ্চ ৩ MB হতে পারবে', 'err'); return; }
-    if (A.busy) return;
-    A.busy = true; $('saveBtn').disabled = true; $('audioStatus').textContent = 'অডিও আপলোড হচ্ছে...';
-    try {
-      const data = await new Promise((resolve, reject) => { const r = new FileReader(); r.onload = () => resolve(r.result); r.onerror = () => reject(new Error('ফাইল পড়া যায়নি')); r.readAsDataURL(file); });
-      const res = await api('/api/upload', { body: { data, kind: 'audio' } });
-      $('f_music').value = res.url; refreshAll(); $('audioStatus').textContent = 'আপলোড সম্পন্ন। এখন Save করো।'; toast('মিউজিক আপলোড হয়েছে। Save করো', 'ok');
-    } catch (e) { $('audioStatus').textContent = ''; toast(e.message, 'err'); }
-    finally { A.busy = false; $('saveBtn').disabled = false; }
   }
 
   /* ---------- bind admin ---------- */
   function bindAdmin() {
     document.querySelectorAll('.nav-btn').forEach((b) => b.addEventListener('click', () => gotoSection(b.dataset.sec)));
+    document.querySelectorAll('[data-occasion]').forEach((b) => b.addEventListener('click', () => { A.occasion=b.dataset.occasion; $('occasionCurrent').textContent='বর্তমান উপলক্ষ: '+A.occasion; $('linkOccasion').value=A.occasion; $('f_message').value = occasionTemplate(A.occasion, $('f_recipientName').value.trim() || 'তুমি'); refreshAll(); gotoSection('msg'); }));
+    $('createGiftLink').addEventListener('click', createOneTimeLink);
     document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => gotoSection(b.dataset.go)));
     document.querySelectorAll('[data-field]').forEach((el) => el.addEventListener('input', refreshAll));
     document.querySelectorAll('[data-tpl]').forEach((b) => b.addEventListener('click', () => {
@@ -1480,16 +1411,6 @@
       uploadFiles(files);
     });
 
-    $('pageSelect').addEventListener('change', fillPageEditor);
-    ['pageTitle','pageSubtitle','pageKicker','pageBackground','pageColor','pageImage'].forEach((id) => $(id).addEventListener('input', syncPageEditor));
-    $('musicRemove').addEventListener('click', () => { $('f_music').value = ''; refreshAll(); toast('মিউজিক সরানো হয়েছে। Save করো', 'ok'); });
-    const audioDrop = $('audioDrop');
-    audioDrop.addEventListener('click', () => $('audioInput').click());
-    $('audioInput').addEventListener('change', (e) => { const f = e.target.files && e.target.files[0]; e.target.value = ''; uploadAudioFile(f); });
-    audioDrop.addEventListener('dragover', (e) => { e.preventDefault(); audioDrop.classList.add('over'); });
-    audioDrop.addEventListener('dragleave', () => audioDrop.classList.remove('over'));
-    audioDrop.addEventListener('drop', (e) => { e.preventDefault(); audioDrop.classList.remove('over'); uploadAudioFile(e.dataTransfer.files && e.dataTransfer.files[0]); });
-
     $('musicTest').addEventListener('click', () => {
       if (A.testAudio) {
         A.testAudio.pause();
@@ -1498,7 +1419,7 @@
         return;
       }
       const url = $('f_music').value.trim();
-      if (!/^https?:\/\//.test(url)) { toast('আগে মিউজিক URL দাও বা অডিও আপলোড করো', 'err'); return; }
+      if (!/^https?:\/\//.test(url)) { toast('আগে https:// মিউজিক লিংক দাও', 'err'); return; }
       const a = new Audio(url);
       a.addEventListener('ended', () => { A.testAudio = null; $('musicTest').textContent = '▶ টেস্ট'; });
       a.play().then(() => {
@@ -1527,7 +1448,7 @@
     try {
       await enterAdmin();
     } catch (e) {
-      showLogin(e.status === 401 ? '' : e.message);
+      showLogin(e.status === 401 ? 'সেশন নেই বা মেয়াদ শেষ। আবার লগইন করো' : e.message);
     }
   }
 

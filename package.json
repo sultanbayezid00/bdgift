@@ -1,11 +1,14 @@
 {
-  "name": "birthday-gift",
-  "version": "3.0.0",
+  "name": "gift-studio",
+  "version": "3.1.0",
   "private": true,
   "type": "module",
-  "description": "Birthday gift page with admin content editor and secure Vercel API session",
+  "description": "Gift Studio V3.1 - celebration and personal gift experiences",
   "engines": {
-    "node": "26.x"
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "node scripts/check.mjs"
   },
   "dependencies": {
     "@vercel/blob": "^2.0.0"

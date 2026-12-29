@@ -1,20 +1,17 @@
-import { timingSafeEqual } from 'node:crypto';
+import { send, readJson } from '../lib/http.js';
 import { adminReady } from '../lib/store.js';
-import { send, readJson, setAdminSession } from '../lib/http.js';
+import { createSessionCookie, sessionReady, sameOrigin, verifyAdminPassword } from '../lib/auth.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return send(res, 405, { error: 'POST ব্যবহার করো' });
-  if (!adminReady()) {
-    return send(res, 503, { error: 'Vercel-এ ADMIN_PASSWORD environment variable সেট করা নেই। সেট করে Redeploy করো।' });
-  }
+  if (!sameOrigin(req)) return send(res, 403, { error: 'নিরাপত্তার কারণে অনুরোধটি গ্রহণ করা হয়নি' });
+  if (!adminReady()) return send(res, 503, { error: 'ADMIN_PASSWORD সেট করা নেই' });
+  if (!sessionReady()) return send(res, 503, { error: 'ADMIN_SESSION_SECRET সেট করা নেই (কমপক্ষে ৩২ অক্ষর)' });
   try {
     const body = await readJson(req);
-    const given = Buffer.from(String(body.password || ''));
-    const wanted = Buffer.from(process.env.ADMIN_PASSWORD);
-    const ok = given.length === wanted.length && timingSafeEqual(given, wanted);
-    if (!ok) return send(res, 401, { error: 'পাসওয়ার্ড ভুল' });
-    setAdminSession(res, req);
-    return send(res, 200, { ok: true, expiresIn: 43200 });
+    if (!verifyAdminPassword(body.password)) return send(res, 401, { error: 'পাসওয়ার্ড ভুল' });
+    res.setHeader('Set-Cookie', createSessionCookie());
+    return send(res, 200, { ok: true, expiresIn: 28800 });
   } catch {
     return send(res, 400, { error: 'ভুল অনুরোধ' });
   }

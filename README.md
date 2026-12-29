@@ -1,59 +1,42 @@
-# Birthday Gift Studio — Version 3.0.0 🎁
+# GIFT STUDIO — Version 3.1.0 🎁
 
-Birthday Gift ওয়েব অ্যাপ: পাবলিক Gift Page এবং password-protected Admin Dashboard। V3-তে আগের animation/photo/letter flow রেখে প্রতিটি screen-এর লেখা, background colour, text colour ও background image URL আলাদাভাবে কাস্টমাইজ করা যায়। Music URL অথবা নিজের audio file upload—দুটিই সমর্থিত।
+A Vercel-ready single-page celebration and personal gift app, upgraded from the supplied V3 source archive. This is a source-code package; it is not deployed automatically.
 
-## V3 Features
-- ৮টি screen আলাদাভাবে customize: Cover, Surprise, Reveal, Cake, Envelope, Letter, Photo Party, Finale।
-- প্রতিটি screen-এর title, subtitle, ছোট নির্দেশনা, background colour, text colour ও background image URL।
-- `{name}`, `{age}`, `{sender}` placeholder স্বয়ংক্রিয়ভাবে বসে।
-- MP3/M4A/AAC/OGG/WAV/WEBM URL অথবা নিজের audio file upload (সর্বোচ্চ ৩ MB)।
-- Photo upload + photo URL + slideshow order।
-- HttpOnly, SameSite admin session cookie; password browser storage-এ রাখা হয় না।
-- Backup export/import, preview, save, reset।
+## Features
+- Animated gift reveal, letter, photo slideshow and optional background music.
+- Admin dashboard celebration shortcuts: Birthday, Anniversary, Friendship Day, Eid, Valentine's Day, Proposal, Congratulations and Just Because.
+- Admin-created temporary gift codes with 1h/24h/72h/168h expiry. Each link snapshots the saved gift at creation.
+- Admin password is checked only on the server. The browser no longer stores or sends the admin password after login.
+- Admin login now issues an 8-hour `HttpOnly`, `SameSite=Lax`, `Secure` (production) signed session cookie. API writes require that session and a same-origin request. Logout clears the browser cookie.
+- Backup import/export and photo upload.
 
-## গুরুত্বপূর্ণ: Vercel Blob Store Type
-এই build-এর ছবি, অডিও এবং gift config public website থেকে সরাসরি পড়া হয়। তাই **Vercel Blob Store অবশ্যই Public access store হতে হবে**। Private store-এর token দিয়ে `access: 'public'` upload করলে `cannot use public access on private store` conflict হবে।
+## Deploy on Vercel
+1. Extract this ZIP. Push the **contents** of the folder to the GitHub repository root; do not push an extra parent folder.
+2. Import the repository in Vercel. Framework Preset: **Other**. Root Directory: `./` (where `package.json` and `index.html` are located). Leave Build Command and Output Directory empty unless your project settings require otherwise.
+3. Connect a Vercel Blob store to the project.
+4. In Vercel → Project → Settings → Environment Variables, add these for Production (and Preview only if you intentionally use Preview deployments):
+   - `ADMIN_PASSWORD`: a long, unique admin password.
+   - `ADMIN_SESSION_SECRET`: at least 32 random characters. Generate with `openssl rand -base64 48`. Keep this value stable across deployments; changing it logs out all existing sessions.
+   - Blob credentials: connect Blob to the project. If using a static token, set `BLOB_READ_WRITE_TOKEN` from Vercel; OIDC may be available automatically in Vercel Functions.
+5. Redeploy after setting the environment variables.
+6. Open `/admin` and sign in. The session remains valid for up to 8 hours, including across page reloads/browser restarts where the browser retains cookies. Press Logout to clear it.
 
-যদি বর্তমানে Private Blob Store থাকে:
-1. পুরোনো Store delete কোরো না; আগে backup রেখে দাও।
-2. Vercel Dashboard → Storage → Create → Blob Store তৈরি করার সময় **Public** access নির্বাচন করো।
-3. নতুন Public store-টি এই Vercel project-এর সঙ্গে Connect করো।
-4. Project → Settings → Environment Variables-এ `BLOB_READ_WRITE_TOKEN` নতুন Public store-এর token হয়েছে কি না নিশ্চিত করো। পুরোনো private token-এর duplicate value থাকলে সরিয়ে নতুন token বসাও।
-5. `ADMIN_PASSWORD` সেট আছে কি না দেখো। চাইলে আলাদা দীর্ঘ random `ADMIN_SESSION_SECRET` দাও।
-6. Redeploy করো।
+## Local checks
+- Node.js 20+ recommended.
+- `npm ci`
+- `npm run check`
+- `npx vercel dev` (requires Vercel CLI login and linked Blob store for storage features).
 
-Public Blob-এ gift content, ছবি ও গান থাকবে—এগুলো recipient-এর কাছে দেখানোর জন্য public। Admin password, session secret বা অন্য কোনো secret কখনো Blob config-এ রাখা হয় না।
+## Security notes — read before production
+- The admin password is not stored in `localStorage` or `sessionStorage`. Session credentials are held in an HttpOnly cookie and verified on the server.
+- This build uses a signed, time-limited stateless session. Logout clears the browser cookie, but a previously copied/stolen cookie cannot be centrally revoked before its 8-hour expiry. Rotating `ADMIN_SESSION_SECRET` invalidates all sessions. For immediate per-session revocation, use a persistent session database (for example, a transactional Postgres/KV store).
+- The app's existing Vercel Blob integration uses public blobs for the existing gift media/config compatibility. Public Blob URLs can be read by anyone who obtains the URL. Do not store highly sensitive/private content here. Vercel Blob store access mode cannot be switched after creation; private media needs a private Blob store and authenticated delivery routes.
+- One-time gift redemption currently marks a Blob record as used. Blob writes are not an atomic compare-and-swap transaction, so simultaneous redemption requests may race. For strict single-use guarantees, use a transactional database with an atomic conditional update. Do not use this as a secure document vault.
+- No reliable distributed login rate limiter is bundled because Vercel Functions may run in multiple instances. Add Vercel Firewall/rate limiting in the project before exposing the admin login publicly.
+- Background music requires a user gesture in many browsers and only works with a reachable, browser-compatible audio URL. Use music you own or are licensed to use.
 
-## GitHub → Vercel Deploy
-- ZIP-এর ভেতরের সব ফাইল সরাসরি GitHub repository root-এ রাখবে: `index.html`, `api/`, `lib/`, `package.json`, `package-lock.json`, `vercel.json`।
-- Vercel → Project Settings → Build and Deployment → Root Directory ফাঁকা রাখবে যদি ফাইলগুলো repository root-এ থাকে।
-- Framework Preset: Other; Build Command এবং Output Directory সাধারণত override করার দরকার নেই।
-- Node.js 26.x runtime ব্যবহার করা হয়েছে।
-- GitHub-এ commit/push করলে Vercel connected থাকলে স্বয়ংক্রিয় deployment হবে; না হলে Deployments → Redeploy।
+## Environment variables
+See `.env.example`. Never commit real secrets to GitHub or place them in frontend HTML/JavaScript.
 
-## Environment Variables
-- `ADMIN_PASSWORD` — Admin login password (required)।
-- `ADMIN_SESSION_SECRET` — optional, strong random secret recommended।
-- `BLOB_READ_WRITE_TOKEN` — connected Public Blob Store token (required for save/upload)।
-
-`.env.local` বা secret token GitHub-এ commit করবে না। `.env.example`-এ শুধু placeholder আছে।
-
-## URLs
-- Gift page: `https://YOUR-PROJECT.vercel.app/`
-- Admin: `https://YOUR-PROJECT.vercel.app/admin`
-- Health check: `https://YOUR-PROJECT.vercel.app/api/status`
-- Gift data: `https://YOUR-PROJECT.vercel.app/api/gift`
-
-Health check-এ version `3.0.0`, `storage: true`, `adminEnabled: true` থাকা উচিত।
-
-## Upload Limits
-- Photo: up to 3 MB per compressed upload; maximum 150 photos.
-- Audio: up to 3 MB per file.
-- Audio uploads use browser Base64 request and therefore intentionally have a small file-size limit to stay under serverless request limits.
-
-## Local development
-```bash
-npm install
-npx vercel dev
-```
-Set `ADMIN_PASSWORD`, `BLOB_READ_WRITE_TOKEN`, and optionally `ADMIN_SESSION_SECRET` in local `.env.local`. Never commit `.env.local`.
+## Source provenance
+The separately mentioned `birthday-gift-v2-github-ready.zip` was not available in the working files when this package was prepared. This package updates the available `GIFT-STUDIO-V3.zip`; it is not represented as a verified merge of that unavailable V2 archive.
