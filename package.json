@@ -1,16 +1,16 @@
 {
   "name": "gift-studio",
-  "version": "3.1.0",
+  "version": "4.0.0",
   "private": true,
   "type": "module",
-  "description": "Gift Studio V3.1 - celebration and personal gift experiences",
+  "description": "Gift Studio V4 - private temporary Birthday and New Year gifts",
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
     "check": "node scripts/check.mjs"
   },
   "dependencies": {
-    "@vercel/blob": "^2.0.0"
+    "@vercel/blob": "^2.9.0"
   }
 }
