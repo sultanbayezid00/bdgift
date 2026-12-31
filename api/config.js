@@ -6,7 +6,7 @@ export default async function handler(req, res) {
   if (!requireAdmin(req, res)) return;
   try {
     if (req.method === 'GET') return send(res, 200, await readConfig());
-    if (!storageReady()) return send(res, 503, { error: 'Vercel Private Blob Store সংযুক্ত করো' });
+    if (!storageReady()) return send(res, 503, { error: 'Vercel Public Blob Store সংযুক্ত করো' });
     const cfg = sanitizeConfig(await readJson(req));
     await writeConfig(cfg);
     return send(res, 200, cfg);

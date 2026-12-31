@@ -3,7 +3,7 @@ import { send, requireAdmin } from '../lib/http.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'GET') return send(res, 405, { error: 'GET ব্যবহার করো' });
-  if (req.query?.preview !== '1') return send(res, 404, { error: 'এই গিফটটি ব্যক্তিগত। প্রেরকের দেওয়া temporary link ব্যবহার করো।' });
+  if (req.query?.preview !== '1') return send(res, 404, { error: 'এই API শুধু লগইন করা Creator Preview-এর জন্য ব্যবহার করা যায়।' });
   if (!requireAdmin(req, res)) return;
   try {
     const gift = await readConfig();

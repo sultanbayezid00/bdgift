@@ -1,54 +1,57 @@
-# GIFT STUDIO V4.0 — বাংলা ডিপ্লয়মেন্ট গাইড
+# GIFT STUDIO V4.1 — বাংলা ডিপ্লয়মেন্ট গাইড
 
 ## ১) GitHub-এ আপলোড
 
 1. ZIP Extract করো।
-2. `gift-studio-v4.0` ফোল্ডারের **ভেতরের সব ফাইল ও ফোল্ডার** GitHub repository-এর root-এ আপলোড করো। `api`, `lib`, `scripts` ফোল্ডারগুলো root-এ থাকতে হবে; বাড়তি parent folder-এর ভিতরে রেখো না।
-3. GitHub repository-টি Vercel-এ Import করো। Framework Preset `Other` রাখো। Build Command ও Output Directory ফাঁকা রাখা যাবে।
+2. `gift-studio-v4.1` ফোল্ডারের ভেতরের সব ফাইল ও ফোল্ডার GitHub repository-এর root-এ রাখো। `api`, `lib`, `scripts`, `index.html`, `package.json` সরাসরি root-এ থাকতে হবে।
+3. আগে আলাদা branch (যেমন `gift-studio-v4`) ব্যবহার করো, যাতে বর্তমান Live V3.1 অক্ষত থাকে।
+4. Vercel-এ একই Existing Project-এর Preview Deployment পরীক্ষা করো। আলাদা Vercel Project বাধ্যতামূলক নয়।
 
-## ২) Private Blob Store তৈরি
+## ২) Public Blob Store
 
 1. Vercel Project → Storage → Create → Blob-এ যাও।
-2. Store তৈরির সময় access অবশ্যই **Private** নির্বাচন করো।
-3. নতুন store-টি এই Vercel project-এর সঙ্গে Connect করো।
-4. V4-এর জন্য পুরোনো V3 Public Blob Store ব্যবহার কোরো না। Public Store পরে Private করা যায় না; নতুন Private Store লাগবে।
+2. Store তৈরির সময় অবশ্যই **Public** access নির্বাচন করো।
+3. Store-টি তোমার Existing Vercel Project-এর সঙ্গে Connect করো।
+4. বর্তমান Project-এ আগে থেকেই Public Blob Store সংযুক্ত থাকলে সেটিই ব্যবহার করা যাবে; নতুন Store বাধ্যতামূলক নয়।
+5. Vercel-এর স্বাভাবিক OIDC connection `BLOB_STORE_ID` ও `VERCEL_OIDC_TOKEN` সরবরাহ করে। Static token সাধারণত প্রয়োজন হয় না।
 
 ## ৩) Environment Variables
 
-Vercel → Project → Settings → Environment Variables-এ নিচের দুটি variable যোগ করো:
+Vercel → Project → Settings → Environment Variables-এ যাচাই করো:
 
-- `ADMIN_PASSWORD`: Admin Panel-এ লগইনের জন্য শক্তিশালী, আলাদা পাসওয়ার্ড।
-- `ADMIN_SESSION_SECRET`: কমপক্ষে ৩২ অক্ষরের random secret।
+- `ADMIN_PASSWORD`: এই build-এর চাওয়া password `ADMIN1234`। যদি পুরোনো `ADMIN_PASSWORD` আগে থেকেই থাকে, সেটির value-ও `ADMIN1234` করে Save করো।
+- `BLOB_DATA_ENCRYPTION_KEY`: কমপক্ষে ৩২ অক্ষরের random secret। একবার তৈরি করে স্থায়ীভাবে রাখবে।
+- Blob Store Connect করলে `BLOB_STORE_ID` ও `VERCEL_OIDC_TOKEN` Vercel নিজে যোগ করে।
 
-Secret বানাতে নিজের কম্পিউটারের Terminal-এ চালাতে পারো:
+Secret বানানোর উদাহরণ (Terminal):
 
 ```bash
 openssl rand -base64 48
 ```
 
-Private Blob Store Connect করলে Vercel সাধারণত `BLOB_STORE_ID` এবং OIDC credential নিজে যোগ করে। Local development-এ দরকার হলে `.env.example` দেখে Private Store-এর `BLOB_READ_WRITE_TOKEN` ব্যবহার করো।
+এটি `BLOB_DATA_ENCRYPTION_KEY`-এ বসাও। আলাদা `ADMIN_SESSION_SECRET` আর লাগবে না; session signing key এই master key থেকে স্বয়ংক্রিয়ভাবে derive হয়। পুরোনো dedicated `ADMIN_SESSION_SECRET` থাকলে backward compatibility-এর জন্য সেটি ব্যবহার হবে।
 
-Environment Variables Production-এ যোগ করে Save করো, তারপর Redeploy করো।
+**গুরুত্বপূর্ণ:** `BLOB_DATA_ENCRYPTION_KEY` বদলালে আগে সংরক্ষিত encrypted gift configuration ও link record আর পড়া যাবে না। এটি হারাবে না বা বদলাবে না।
 
-## ৪) Admin Panel ব্যবহার
+## ৪) ব্যবহার করার নিয়ম
 
-- `https://তোমার-ডোমেইন/admin` খুলে Admin password দিয়ে লগইন করো।
-- Birthday Gift অথবা New Year Garden বেছে নাও।
-- নাম, বয়স/সাল, চিঠি, ছবি, মিউজিক, Theme এবং Birthday-এর আটটি পেজের লেখা ও রং বদলাও।
-- Save চাপো। তারপর Share থেকে লিংকের মেয়াদ বেছে Temporary Link তৈরি করো।
-- একই গিফটের জন্য একাধিক আলাদা লিংক তৈরি করা যায়। Admin পেজ খোলা থাকা অবস্থায় তৈরি লিংকগুলোর তালিকা দেখা ও আলাদা করে Revoke করা যায়। পেজ Refresh করলে তালিকাটি মুছে যায়; তবে তৈরি করা লিংক মেয়াদ শেষ না হওয়া পর্যন্ত চালু থাকবে। তাই লিংক নিজের কাছে নিরাপদে রেখে দাও।
-- Gift Password চাইলে অন্তত ৮ অক্ষরের দাও। Password অন্য মাধ্যমে পাঠাও, লিংকের সঙ্গে একই মেসেজে নয়।
+1. তোমার স্বাভাবিক ডোমেইন খুলবে: `https://তোমার-ডোমেইন/`। `/admin` লিখতে হবে না।
+2. Password হিসেবে `ADMIN1234` দাও (অথবা Vercel Environment Variable-এ যে value সেট করেছো)।
+3. Creator Panel-এ Birthday Gift বা New Year Garden নির্বাচন করো।
+4. নাম, বয়স/সাল, ছবি, চিঠি, মিউজিক, page text ও theme কাস্টমাইজ করো।
+5. Save করে Preview দেখো।
+6. Share সেকশন থেকে ১ ঘণ্টা, ২৪ ঘণ্টা, ৩ দিন বা ৭ দিনের Temporary Gift Link তৈরি করো। চাইলে আলাদা Gift Password দাও।
+7. লিংকটি কপি করে প্রাপককে পাঠাও। প্রাপক `/?gift=...` লিংকে গিফট দেখবে।
+8. পুরোনো `/admin` URL এখন স্বয়ংক্রিয়ভাবে `/`-এ redirect হবে।
 
-## ৫) পাসওয়ার্ড ও গোপনীয়তা
+## ৫) Public Blob সম্পর্কে
 
-- Admin login password ওয়েবপেজে edit করা হয় না। বদলাতে Vercel Environment Variables-এ `ADMIN_PASSWORD` বদলে Redeploy করো।
-- Gift Password প্রতিটি নতুন লিংক তৈরির সময় আলাদাভাবে নির্ধারণ করা যায়।
-- Temporary link একটি bearer link: যার কাছে লিংক থাকবে সে সেটি খোলার চেষ্টা করতে পারবে। আলাদা Gift Password অতিরিক্ত সুরক্ষা দেয়, কিন্তু recipient-এর পরিচয় যাচাই করে না।
-- V3 Public Blob-এ আগে আপলোড করা ছবি পুরোনো URL-এ public-ই থাকবে। দরকারি ছবি V4 Admin থেকে আবার আপলোড করো, তারপর পুরোনো Public Blob থেকে আগের ছবি delete করো।
+- ছবি Public Blob-এ রাখা হয়। যার কাছে আসল Blob URL থাকবে, সে ছবিটি সরাসরি দেখতে পারবে; Temporary Gift Link-এর Password এই raw URL-কে private করে না।
+- Temporary Gift Link হলো bearer link: যার কাছে লিংক থাকবে সে এটি খুলতে পারবে। Optional Gift Password আলাদা মাধ্যমে পাঠালে অতিরিক্ত সুরক্ষা দেয়।
+- V3-এর ছবি V4-এ স্বয়ংক্রিয়ভাবে migrate হয় না। V4 Creator Panel থেকে দরকারি ছবি পুনরায় upload করতে হবে।
+- এই build-এর password `ADMIN1234` সহজে অনুমান করা যায়। Public audience-এর জন্য খোলার আগে Vercel-এ `ADMIN_PASSWORD`-কে দীর্ঘ ও অনন্য password-এ পরিবর্তন করো।
 
-## ৬) Local check
-
-Node.js 22 বা নতুন সংস্করণ লাগবে। তারপর:
+## ৬) পরীক্ষা
 
 ```bash
 npm ci
@@ -56,4 +59,4 @@ npm run check
 npx vercel dev
 ```
 
-`npm run check` JavaScript syntax, HTML duplicate ID এবং literal DOM reference যাচাই করে। Live Vercel deployment-এ Private Blob, environment variable, cookie এবং browser flow আলাদা করে পরীক্ষা করতে হবে।
+`npm run check` syntax, duplicate HTML ID, DOM reference, root/editor routing assumptions এবং auth key derivation smoke test করে। বাস্তব Vercel Preview-এ login, Public Blob upload/read, gift preview, link create/redeem, optional PIN এবং revoke পরীক্ষা করে তারপর Production-এ merge করবে।

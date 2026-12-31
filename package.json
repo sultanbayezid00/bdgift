@@ -1,9 +1,9 @@
 {
   "name": "gift-studio",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "private": true,
   "type": "module",
-  "description": "Gift Studio V4 - private temporary Birthday and New Year gifts",
+  "description": "Gift Studio V4 - Birthday and New Year gift creator with Public Blob storage",
   "engines": {
     "node": ">=22"
   },

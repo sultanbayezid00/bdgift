@@ -8,7 +8,7 @@ export default async function handler(req, res) {
   if (req.method !== 'GET') return send(res, 405, { error: 'GET ব্যবহার করো' });
   const file = String(req.query?.file || '');
   const code = String(req.query?.gift || '');
-  if (!file.startsWith('gift-studio/private/photos/') || file.includes('..') || file.includes('\\')) {
+  if (!file.startsWith('gift-studio-v4/photos/') || file.includes('..') || file.includes('\\')) {
     return send(res, 400, { error: 'ছবির ঠিকানা সঠিক নয়' });
   }
   try {
@@ -20,7 +20,7 @@ export default async function handler(req, res) {
     } else if (!hasAdminSession(req)) {
       return send(res, 401, { error: 'লগইন বা গিফট লিংক প্রয়োজন' });
     }
-    const result = await get(file, { access: 'private', useCache: false });
+    const result = await get(file, { access: 'public', useCache: false });
     if (!result || result.statusCode !== 200 || !result.stream) return send(res, 404, { error: 'ছবিটি পাওয়া যায়নি' });
     res.statusCode = 200;
     res.setHeader('Content-Type', result.blob.contentType || 'application/octet-stream');
